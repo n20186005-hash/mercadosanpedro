@@ -5,30 +5,35 @@ import { MAPS_SHARE_URL } from '../data/site';
 
 interface Props {
   locale: Locale;
-  routeKey: RouteKey;
+  routeKey?: RouteKey;
+  switchHref?: string;
 }
-const { locale, routeKey } = Astro.props;
+const { locale, routeKey, switchHref: customSwitchHref } = Astro.props;
 const g = guide[locale];
 const other = otherLocale(locale);
 const homePath = pathFor(locale, 'home');
+const logoAlt = locale === 'es' ? 'Mercado San Pedro — Guía cultural de Cusco' : 'Mercado San Pedro — Cultural Guide to Cusco';
 const subLinks = (['horario', 'comida', 'seguridad'] as const).map((k) => ({
   key: k,
   label: g.nav[k],
   href: pathFor(locale, k)
 }));
-const switchHref = pathFor(other, routeKey);
+const guiasHref = locale === 'es' ? '/#guias-tematicas' : '/en/#guias-tematicas';
+const guiasLabel = locale === 'es' ? 'Guías' : 'Guides';
+const switchHref = customSwitchHref ?? (routeKey ? pathFor(other, routeKey) : homePath);
 ---
 <header class="sticky top-0 z-40 border-b border-black/10 bg-[#fbf7ee]/95 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
-    <a href={homePath} aria-label={g.nav.home} class="shrink-0"><img src="/icons/logo.svg" alt="Mercado San Pedro — Guía cultural de Cusco" class="h-12 w-auto" /></a>
+    <a href={homePath} aria-label={g.nav.home} class="shrink-0"><img src="/icons/logo.svg" alt={logoAlt} class="h-12 w-auto" /></a>
     <nav aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'} class="hidden items-center gap-5 text-sm font-semibold md:flex">
       <a href={homePath} class="hover:text-[#b6442f]">{g.nav.home}</a>
       {subLinks.map((l) => <a href={l.href} class="hover:text-[#b6442f]">{l.label}</a>)}
+      <a href={guiasHref} class="hover:text-[#b6442f]">{guiasLabel}</a>
     </nav>
     <div class="flex items-center gap-3">
       <a href={switchHref} rel="alternate" hreflang={other} class="rounded-full border border-black/15 px-3 py-1.5 text-xs font-bold text-black/70 hover:border-[#315d42] hover:text-[#315d42]">{langLabel[other].short}</a>
       <a href={MAPS_SHARE_URL} rel="noopener noreferrer" class="rounded-full bg-[#315d42] px-4 py-2 text-sm font-bold text-white hover:bg-[#264a35]">{g.nav.maps}</a>
     </div>
   </div>
-  <details class="px-5 pb-3 md:hidden"><summary class="cursor-pointer py-2 font-bold">{locale === 'es' ? 'Menú' : 'Menu'}</summary><nav aria-label={locale === 'es' ? 'Navegación móvil' : 'Mobile navigation'} class="flex flex-col gap-3 py-3"><a href={homePath}>{g.nav.home}</a>{subLinks.map(l => <a href={l.href}>{l.label}</a>)}</nav></details>
+  <details class="px-5 pb-3 md:hidden"><summary class="cursor-pointer py-2 font-bold">{locale === 'es' ? 'Menú' : 'Menu'}</summary><nav aria-label={locale === 'es' ? 'Navegación móvil' : 'Mobile navigation'} class="flex flex-col gap-3 py-3"><a href={homePath}>{g.nav.home}</a>{subLinks.map(l => <a href={l.href}>{l.label}</a>)}<a href={guiasHref}>{guiasLabel}</a></nav></details>
 </header>

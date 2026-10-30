@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { SITE_NAME, SITE_NAME_EN, SITE_URL, HERO_IMAGE } from '../data/site';
+import { topicGroupLabel, topicHreflangAlternates, TOPICS, type Topic } from '../data/topics';
+import { otherLocale, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  topic: Topic;
+}
+const { locale, topic } = Astro.props;
+const c = topic[locale];
+const other = otherLocale(locale);
+const path = locale === 'es' ? `/${topic.slug}/` : `/en/${topic.slugEn}/`;
+const alternates = topicHreflangAlternates(topic.slug, Astro.site);
+const groupLabel = topicGroupLabel(topic.group, locale);
+
+const title = c.metaTitle;
+const description = c.metaDescription;
+
+// Resolve related topics that actually exist, keeping the current locale's paths.
+// `related` stores Spanish slugs (the canonical Topic.slug), so we look up by that
+// and build the path for the active locale.
+const related = (topic.related ?? [])
+  .map((slug) => {
+    const t = TOPICS.find((x) => x.slug === slug);
+    if (!t) return null;
+    const tc = t[locale];
+    return {
+      path: locale === 'es' ? `/${t.slug}/` : `/en/${t.slugEn}/`,
+      h1: tc.h1,
+      lead: tc.lead
+    };
+  })
+  .filter(Boolean) as { path: string; h1: string; lead: string }[];
+
+// Structured data: WebPage (about the market attraction) + BreadcrumbList + FAQPage.
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}${path}#webpage`,
+  name: c.h1,
+  description,
+  url: `${SITE_URL}${path}`,
+  inLanguage: locale === 'es' ? 'es-PE' : 'en',
+  about: { '@id': `${SITE_URL}/#attraction` },
+  isPartOf: { '@type': 'WebSite', name: locale === 'es' ? SITE_NAME : SITE_NAME_EN, url: `${SITE_URL}/` }
+};
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: locale === 'es' ? 'Inicio' : 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: c.h1, item: `${SITE_URL}${path}` }
+  ]
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+};
+const structuredData = [webPage, breadcrumb, faqSchema];
+
+const switchHref = locale === 'es' ? `/en/${topic.slugEn}/` : `/${topic.slug}/`;
+const updatedLabel = locale === 'es' ? 'Verificado' : 'Checked';
+---
+
+<BaseLayout title={title} description={description} locale={locale} path={path} alternates={alternates} image={HERO_IMAGE} structuredData={structuredData}>
+  <SiteHeader locale={locale} switchHref={switchHref} />
+  <main>
+    <section class="relative isolate overflow-hidden bg-[#1f211e] text-white">
+      <div class="mx-auto max-w-7xl px-5 pb-14 pt-24 lg:px-8 lg:pb-20">
+        <p class="mb-4 inline-flex rounded-full border border-white/30 bg-black/25 px-4 py-2 text-sm font-bold backdrop-blur">{c.eyebrow}</p>
+        <h1 class="display max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl">{c.h1}</h1>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-white/85">{c.lead}</p>
+        <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/70">{updatedLabel}: {c.updated}</p>
+      </div>
+    </section>
+
+    {c.facts && (
+      <section class="border-y-4 market-border bg-[#f7e8c9]">
+        <div class="mx-auto grid max-w-7xl gap-4 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+          {c.facts.map((f) => (
+            <div><p class="text-xs font-bold uppercase tracking-[.18em] text-[#7d2f21]">{f.label}</p><p class="mt-1 text-xl font-bold">{f.value}</p>{f.sub && <p class="text-xs text-black/60">{f.sub}</p>}</div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {c.sections.map((sec) => (
+      <section id={sec.id} class="py-20">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-[#b6442f]">{sec.eyebrow}</p>
+          <h2 class="display mt-3 text-4xl font-bold sm:text-5xl">{sec.h2}</h2>
+          {sec.lead && <p class="mt-4 max-w-3xl leading-8 text-black/70">{sec.lead}</p>}
+          {sec.body && <div class="mt-6 max-w-3xl space-y-4 leading-8 text-black/70">{sec.body.map((p) => <p>{p}</p>)}</div>}
+          {sec.cards && (
+            <div class="mt-10 grid gap-5 lg:grid-cols-2">
+              {sec.cards.map(([t, d]) => (
+                <article class="card rounded-3xl p-6"><h3 class="font-bold">{t}</h3><p class="mt-2 leading-7 text-black/65">{d}</p></article>
+              ))}
+            </div>
+          )}
+          {sec.note && <p class="mt-6 text-sm text-black/55">{sec.note}</p>}
+        </div>
+      </section>
+    ))}
+
+    {related.length > 0 && (
+      <section class="bg-[#efe6d7] py-20">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-[#315d42]">{locale === 'es' ? 'Lecturas relacionadas' : 'Related reading'}</p>
+          <h2 class="display mt-3 text-3xl font-bold sm:text-4xl">{locale === 'es' ? 'Explora más guías' : 'Explore more guides'}</h2>
+          <div class="mt-10 grid gap-5 lg:grid-cols-3">
+            {related.map((r) => (
+              <a href={r.path} class="group rounded-3xl bg-white p-6 shadow-sm transition hover:shadow-md">
+                <h3 class="font-bold text-[#264a35] group-hover:text-[#b6442f]">{r.h1}</h3>
+                <p class="mt-2 text-sm leading-7 text-black/65">{r.lead}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="py-20">
+      <div class="mx-auto max-w-5xl px-5 lg:px-8">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-[#b6442f]">{locale === 'es' ? 'Preguntas frecuentes' : 'Frequently asked questions'}</p>
+        <h2 class="display mt-3 text-4xl font-bold sm:text-5xl">{locale === 'es' ? 'Dudas comunes' : 'Common questions'}</h2>
+        <div class="mt-8 divide-y divide-black/10 border-y border-black/10">
+          {c.faq.map(([q, a]) => (
+            <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold"><span>{q}</span><span class="text-xl group-open:rotate-45">+</span></summary><p class="max-w-3xl pt-3 leading-7 text-black/65">{a}</p></details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {c.sources && c.sources.length > 0 && (
+      <section class="bg-[#1f211e] py-14 text-white">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <h2 class="display text-2xl font-bold">{locale === 'es' ? 'Fuentes' : 'Sources'}</h2>
+          <ul class="mt-4 space-y-2 text-sm text-white/75">
+            {c.sources.map((s) => (
+              <li><a href={s.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-[#f1b83b]">{s.name}</a></li>
+            ))}
+          </ul>
+          <p class="mt-4 text-xs text-white/55">{locale === 'es' ? 'Esta guía es independiente y no oficial. Las fuentes se consultaron el 22 de octubre de 2026 (UTC); verifica los datos antes de tu visita.' : 'This guide is independent and unofficial. Sources were checked 22 October 2026 (UTC); verify details before your visit.'}</p>
+        </div>
+      </section>
+    )}
+  </main>
+  <SiteFooter locale={locale} />
+</BaseLayout>

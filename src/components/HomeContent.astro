@@ -6,6 +6,7 @@ import SourceNotes from './SourceNotes.astro';
 import SeasonalStrategy from './SeasonalStrategy.astro';
 import Itineraries from './Itineraries.astro';
 import VisitorResponsibility from './VisitorResponsibility.astro';
+import TopicCluster from './TopicCluster.astro';
 import type { Locale } from '../i18n';
 
 interface Props {
@@ -254,4 +255,6 @@ const mapEmbed = MAPS_EMBED_SRC;
       <p class="mt-4 text-sm text-black/55">{h.fuentes.photos}</p>
     </div>
   </section>
+
+  <TopicCluster locale={locale} />
 </main>

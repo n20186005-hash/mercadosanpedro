@@ -1,0 +1,37 @@
+---
+import { topicsByGroup } from '../data/topics';
+import type { Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const groups = topicsByGroup(locale);
+const heading = locale === 'es' ? 'Guías del Mercado San Pedro' : 'San Pedro Market guides';
+const sub = locale === 'es'
+  ? 'Respuestas prácticas sobre historia, comida, compras y rutas a pie por el centro de Cusco.'
+  : 'Practical answers on history, food, shopping and walking routes in Cusco’s centre.';
+---
+
+<section id="guias-tematicas" class="py-20">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="text-sm font-bold uppercase tracking-[.2em] text-[#b6442f]">{locale === 'es' ? 'Explora' : 'Explore'}</p>
+    <h2 class="display mt-3 text-4xl font-bold sm:text-5xl">{heading}</h2>
+    <p class="mt-4 max-w-3xl leading-8 text-black/70">{sub}</p>
+    <div class="mt-12 space-y-12">
+      {groups.map((g) => (
+        <div>
+          <h3 class="border-b-4 market-border pb-3 text-2xl font-bold">{g.label}</h3>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((it) => (
+              <a href={it.path} class="group rounded-3xl border border-black/10 bg-white p-6 transition hover:border-[#b6442f] hover:shadow-md">
+                <span class="text-xs font-bold uppercase tracking-[.16em] text-[#315d42]">{g.label}</span>
+                <h4 class="mt-2 font-bold text-[#264a35] group-hover:text-[#b6442f]">{it.h1}</h4>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -7,12 +7,13 @@ interface Props {
 }
 const { locale } = Astro.props;
 const g = guide[locale];
+const logoAlt = locale === 'es' ? 'Mercado San Pedro — Guía cultural de Cusco' : 'Mercado San Pedro — Cultural Guide to Cusco';
 const legalLinks = g.footer.legal.map((l) => ({ label: l.label, href: pathFor(locale, l.key) }));
 ---
 <footer class="border-t-4 market-border bg-[#1f211e] text-[#f6efe3]">
   <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[1.2fr_.8fr] lg:px-8">
     <div>
-      <img src="/icons/logo.svg" alt="Mercado San Pedro — Guía cultural de Cusco" class="mb-5 h-14 w-auto rounded bg-[#fbf7ee] px-2" />
+      <img src="/icons/logo.svg" alt={logoAlt} class="mb-5 h-14 w-auto rounded bg-[#fbf7ee] px-2" />
       <p class="max-w-3xl text-sm leading-7 text-white/75">{g.footer.disclaimer1}</p>
       <p class="mt-3 max-w-3xl text-sm leading-7 text-white/75">{g.footer.disclaimer2}</p>
       <p class="mt-3 text-sm text-white/60">{locale === 'es' ? 'Fotografías: consulta la fuente, autor y licencia junto a cada imagen.' : 'Photographs: see the source, author and licence beside each image.'}</p>

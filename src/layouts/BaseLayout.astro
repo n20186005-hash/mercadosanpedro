@@ -7,18 +7,20 @@ interface Props {
   title: string;
   description: string;
   locale: Locale;
-  routeKey: RouteKey;
+  routeKey?: RouteKey;
+  path?: string;
+  alternates?: { lang: string; href: string }[];
   image?: string;
   structuredData?: unknown | unknown[];
 }
-const { title, description, locale, routeKey, image = HERO_IMAGE, structuredData } = Astro.props;
+const { title, description, locale, routeKey, path: customPath, alternates: customAlternates, image = HERO_IMAGE, structuredData } = Astro.props;
 
-const path = pathFor(locale, routeKey);
+const path = customPath ?? (routeKey ? pathFor(locale, routeKey) : '/');
 const canonical = Astro.site ? new URL(path, Astro.site).toString() : undefined;
 const ogImage = image.startsWith('http') ? image : (Astro.site ? new URL(image, Astro.site).toString() : image);
-const ogImageAlt = `${SITE_NAME} in Cusco`;
 const ogSiteName = locale === 'es' ? SITE_NAME : SITE_NAME_EN;
-const alternates = hreflangAlternates(routeKey, Astro.site);
+const ogImageAlt = `${ogSiteName} in Cusco`;
+const alternates = customAlternates ?? (routeKey ? hreflangAlternates(routeKey, Astro.site) : []);
 const altLocale = otherLocale(locale);
 ---
 <!doctype html>
