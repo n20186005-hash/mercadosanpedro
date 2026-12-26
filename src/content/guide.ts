@@ -104,7 +104,7 @@ export const guide: Record<Locale, GuideContent> = {
   es: {
     nav: { home: 'Inicio', horario: 'Horario y cómo llegar', comida: 'Comida y compras', seguridad: 'Seguridad', maps: 'Abrir mapa' },
     footer: {
-      disclaimer1: 'Este sitio es un proyecto independiente y sin fines de lucro de información para visitantes. No está afiliado a la Municipalidad Provincial del Cusco, a organismos gubernamentales ni a organizaciones oficiales.',
+      disclaimer1: 'Este sitio es un proyecto independiente de información para visitantes. No está afiliado a la Municipalidad Provincial del Cusco, a organismos gubernamentales ni a organizaciones oficiales.',
       disclaimer2: 'Fuentes consultadas el 22 de octubre de 2026 (UTC): inventario MINCETUR, PROMPERÚ y ficha de Google Maps. Los horarios publicados difieren; consulta las fuentes y vuelve a confirmar antes de ir.',
       copyright: '© 2026 Guía Cultural del Mercado San Pedro de Cusco. Todos los derechos reservados.',
       sub: 'Guía no oficial del Mercado Central de San Pedro, distrito y provincia del Cusco, Perú.',
@@ -165,7 +165,7 @@ export const guide: Record<Locale, GuideContent> = {
       clima: {
         eyebrow: 'Pronóstico del tiempo',
         h2: 'Tiempo modelado en Cusco y próximos días.',
-        lead: 'Consulta los datos modelados de Open-Meteo para la ubicación del mercado. No son una observación de una estación dentro del recinto ni un aviso oficial; revisa la hora del dato y el pronóstico antes de salir.',
+        lead: 'Consulta el pronóstico oficial para Cusco antes de salir hacia el mercado.',
         loading: 'Cargando el pronóstico…',
         error: 'No pudimos obtener el pronóstico. Consulta SENAMHI o tu fuente habitual antes de salir.',
         now: 'Dato modelado actual',
@@ -200,7 +200,7 @@ export const guide: Record<Locale, GuideContent> = {
       comer: {
         eyebrow: 'Comer en los alrededores',
         h2: 'Sabores que puedes buscar, no locales que debas elegir.',
-        lead: 'Como guía sin fines de lucro, recomendamos categorías y criterios, no negocios concretos. En el área de San Pedro y el centro histórico puedes encontrar cocina cusqueña, menús del día, panadería tradicional, juguerías y propuestas de cocina peruana contemporánea.',
+        lead: 'Como guía independiente, recomendamos categorías y criterios, no negocios concretos. En el área de San Pedro y el centro histórico puedes encontrar cocina cusqueña, menús del día, panadería tradicional, juguerías y propuestas de cocina peruana contemporánea.',
         tags: [ 'caldo y sopas', 'choclo y queso', 'tamales', 'pan chuta', 'jugos de fruta', 'quinua y granos andinos', 'platos de mercado' ],
         cercaTitle: 'Cerca, a pie',
         cercaItems: [
@@ -288,7 +288,7 @@ export const guide: Record<Locale, GuideContent> = {
         { title: 'Menos residuos', body: 'Lleva una bolsa reutilizable y, si es posible, una botella. El mercado genera mucha basura orgánica y plástica; tu ejemplo reduce el impacto en un espacio tan concurrido.' },
         { title: 'Seguridad práctica', body: 'Como en cualquier mercado con afluencia, usa bolso cerrado, no exhibas objetos de valor y mantén atención al cruzar calles. La altura y el sol también son factores de riesgo: hidrátate y usa gorra.' }
       ],
-      note: 'Esta guía es informativa y sin fines de lucro. No sustituye la información oficial de las autoridades locales ni la de los operadores de transporte o servicios.'
+      note: 'Esta guía es informativa e independiente. No sustituye la información oficial de las autoridades locales ni la de los operadores de transporte o servicios.'
     },
     sub: {
       horario: {
@@ -369,12 +369,12 @@ export const guide: Record<Locale, GuideContent> = {
         eyebrow: 'Información legal',
         h1: 'Política de privacidad',
         updated: 'Última actualización: 22 de octubre de 2026',
-        intro: 'Esta guía cultural es un proyecto informativo independiente y sin fines de lucro. Aplicamos el principio de minimización de datos: solo tratamos la información necesaria para operar, proteger y mejorar el sitio.',
+        intro: 'Esta guía cultural es un proyecto informativo independiente. Aplicamos el principio de minimización de datos: solo tratamos la información necesaria para operar, proteger y mejorar el sitio.',
         blocks: [
           { h2: 'Información que podemos recopilar', items: [ { type: 'ul', items: [ 'Datos técnicos de navegación, como dirección IP, tipo de navegador, sistema operativo, páginas visitadas, fecha aproximada de acceso y datos de diagnóstico.', 'Cookies o tecnologías similares estrictamente necesarias para recordar preferencias de privacidad y, únicamente si usted lo autoriza, datos analíticos.', 'Esta guía no dispone de cuentas, reservas ni formulario o correo de contacto propio.' ] } ] },
           { h2: 'Cómo utilizamos la información', items: [ { type: 'ul', items: [ 'Mejorar el contenido, la accesibilidad y la experiencia de uso.', 'Analizar tendencias generales de tráfico cuando exista consentimiento para analítica.', 'Mostrar información y el pronóstico solicitado en la página.', 'Prevenir abuso, resolver incidencias técnicas y cumplir obligaciones legales.' ] } ] },
           { h2: 'Base jurídica y consentimiento', items: [ { type: 'p', text: 'Las cookies necesarias se emplean para funciones esenciales. Las cookies analíticas no se activan por defecto: requieren una elección afirmativa en la página de configuración de cookies. Cuando el tratamiento se base en consentimiento, usted puede retirarlo en cualquier momento.' } ] },
-          { h2: 'Servicios de terceros', items: [ { type: 'p', text: 'El mapa incrustado conecta con Google al cargarse. Google Analytics se solicita solo cuando la opción de analítica es efectiva. El alojamiento de Cloudflare recibe las solicitudes del sitio y sus datos técnicos. El pronóstico se solicita al mismo sitio, que consulta Open-Meteo en el servidor; las fotos se sirven desde este sitio. El control de Google Analytics no controla el mapa ni los registros técnicos del alojamiento.' } ] },
+          { h2: 'Servicios de terceros', items: [ { type: 'p', text: 'El mapa incrustado conecta con Google al cargarse. Google Analytics se solicita solo cuando la opción de analítica es efectiva. El alojamiento de Cloudflare recibe las solicitudes del sitio y sus datos técnicos. Este sitio no solicita automáticamente datos meteorológicos. Al abrir el pronóstico externo se aplica la política de privacidad del destino; las fotos se sirven desde este sitio. El control de Google Analytics no controla el mapa ni los registros técnicos del alojamiento.' } ] },
           { h2: 'Conservación y seguridad', items: [ { type: 'p', text: 'No mantenemos perfiles publicitarios propios ni una base de datos de usuarios. Los datos técnicos conservados por proveedores de infraestructura o analítica se rigen por sus plazos y controles. Aplicamos medidas razonables para reducir recopilación innecesaria y exposición de datos.' } ] },
           { h2: 'Sus derechos', items: [ { type: 'p', text: 'Según la normativa aplicable —incluido el Reglamento General de Protección de Datos (GDPR) cuando corresponda— usted puede solicitar acceso, rectificación, supresión, limitación u oposición al tratamiento y, cuando proceda, portabilidad. También puede retirar su consentimiento y presentar una reclamación ante la autoridad de control competente.' } ] },
           { h2: 'Menores', items: [ { type: 'p', text: 'Este sitio no está diseñado para recopilar conscientemente datos personales de menores. Si detectamos información de este tipo obtenida de forma indebida, procuraremos eliminarla.' } ] },
@@ -387,7 +387,7 @@ export const guide: Record<Locale, GuideContent> = {
         updated: 'Última actualización: 22 de octubre de 2026',
         intro: 'Al acceder y utilizar esta guía, usted acepta estos términos. Si no está de acuerdo, puede dejar de utilizar el sitio.',
         blocks: [
-          { h2: 'Naturaleza del proyecto', items: [ { type: 'p', text: 'Somos una guía turística y cultural independiente, sin fines de lucro y de carácter divulgativo. No representamos al Mercado Central de San Pedro, a la Municipalidad Provincial del Cusco, al Gobierno Regional del Cusco, a MINCETUR ni a operadores comerciales.' } ] },
+          { h2: 'Naturaleza del proyecto', items: [ { type: 'p', text: 'Somos una guía turística y cultural independiente y de carácter divulgativo. No representamos al Mercado Central de San Pedro, a la Municipalidad Provincial del Cusco, al Gobierno Regional del Cusco, a MINCETUR ni a operadores comerciales.' } ] },
           { h2: 'Uso del contenido', items: [ { type: 'p', text: 'El contenido editorial se ofrece únicamente con fines informativos y educativos. No constituye asesoramiento profesional, sanitario, jurídico, financiero ni una garantía de disponibilidad de servicios turísticos.' } ] },
           { h2: 'Exactitud y actualidad', items: [ { type: 'p', text: 'Procuramos contrastar la información con fuentes públicas y confiables, pero no podemos garantizar que horarios, rutas, precios, condiciones de acceso, servicios o normativas permanezcan sin cambios. Antes de desplazarse, verifique información crítica en fuentes oficiales o con el operador correspondiente.' } ] },
           { h2: 'Neutralidad comercial', items: [ { type: 'p', text: 'Esta guía no publica recomendaciones comerciales pagadas ni posiciona negocios específicos en los apartados de servicios. Cuando describimos alimentación, alojamiento, estacionamiento u otras necesidades, lo hacemos por categorías y criterios generales.' } ] },
@@ -430,7 +430,7 @@ export const guide: Record<Locale, GuideContent> = {
   en: {
     nav: { home: 'Home', horario: 'Hours & getting there', comida: 'Food & shopping', seguridad: 'Safety', maps: 'Open map' },
     footer: {
-      disclaimer1: 'This is an independent, non-profit visitor information project. It is not affiliated with the Provincial Municipality of Cusco, government agencies, or official organizations.',
+      disclaimer1: 'This is an independent visitor information project. It is not affiliated with the Provincial Municipality of Cusco, government agencies, or official organizations.',
       disclaimer2: 'Sources checked 22 October 2026 (UTC): MINCETUR inventory, PROMPERÚ and the Google Maps listing. Published hours differ; consult the sources and check again before visiting.',
       copyright: '© 2026 Cultural Guide to the San Pedro Market of Cusco. All rights reserved.',
       sub: 'Unofficial guide to the Mercado Central de San Pedro, Cusco district and province, Peru.',
@@ -491,7 +491,7 @@ export const guide: Record<Locale, GuideContent> = {
       clima: {
         eyebrow: 'Weather forecast',
         h2: 'Modelled weather in Cusco and the days ahead.',
-        lead: 'Check Open-Meteo model data for the market location. These are not measurements from a station inside the market or official warnings; check the data time and forecast before setting out.',
+        lead: 'Check the official forecast for Cusco before setting out for the market.',
         loading: 'Loading the forecast…',
         error: 'We could not load the forecast. Check SENAMHI or your usual forecast source before setting out.',
         now: 'Current model data',
@@ -526,7 +526,7 @@ export const guide: Record<Locale, GuideContent> = {
       comer: {
         eyebrow: 'Eating nearby',
         h2: 'Flavours to look for, not places to pick.',
-        lead: 'As a non-profit guide, we recommend categories and criteria, not specific businesses. Around San Pedro and the historic centre you can find Cusqueñan cuisine, daily menus, traditional bakeries, juice bars and contemporary Peruvian proposals.',
+        lead: 'As an independent guide, we recommend categories and criteria, not specific businesses. Around San Pedro and the historic centre you can find Cusqueñan cuisine, daily menus, traditional bakeries, juice bars and contemporary Peruvian proposals.',
         tags: [ 'broths and soups', 'corn and cheese', 'tamales', 'pan chuta', 'fruit juices', 'quinoa and Andean grains', 'market dishes' ],
         cercaTitle: 'Nearby, on foot',
         cercaItems: [
@@ -614,7 +614,7 @@ export const guide: Record<Locale, GuideContent> = {
         { title: 'Less waste', body: 'Bring a reusable bag and, if possible, a bottle. The market generates much organic and plastic waste; your example reduces the impact in such a busy space.' },
         { title: 'Practical safety', body: 'As in any crowded market, use a closed bag, do not show valuables and pay attention when crossing streets. Altitude and sun are also risk factors: hydrate and wear a hat.' }
       ],
-      note: 'This guide is informational and non-profit. It does not replace official information from local authorities or from transport or service operators.'
+      note: 'This guide is informational and independent. It does not replace official information from local authorities or from transport or service operators.'
     },
     sub: {
       horario: {
@@ -695,12 +695,12 @@ export const guide: Record<Locale, GuideContent> = {
         eyebrow: 'Legal information',
         h1: 'Privacy policy',
         updated: 'Last updated: 22 October 2026',
-        intro: 'This cultural guide is an independent, non-profit information project. We apply the data-minimisation principle: we process only the information needed to operate, protect and improve the site.',
+        intro: 'This cultural guide is an independent information project. We apply the data-minimisation principle: we process only the information needed to operate, protect and improve the site.',
         blocks: [
           { h2: 'Information we may collect', items: [ { type: 'ul', items: [ 'Technical browsing data such as IP address, browser type, operating system, pages visited, approximate access date and diagnostic data.', 'Strictly necessary cookies or similar technologies to remember privacy preferences and, only if you authorise it, analytics data.', 'This guide has no accounts, booking service or own contact form or email address.' ] } ] },
           { h2: 'How we use the information', items: [ { type: 'ul', items: [ 'Improve content, accessibility and the user experience.', 'Analyse general traffic trends when there is consent for analytics.', 'Display information and the forecast requested by the page.', 'Prevent abuse, resolve technical incidents and meet legal obligations.' ] } ] },
           { h2: 'Legal basis and consent', items: [ { type: 'p', text: 'Necessary cookies are used for essential functions. Analytics cookies are not enabled by default: they require an affirmative choice on the cookie settings page. When processing is based on consent, you may withdraw it at any time.' } ] },
-          { h2: 'Third-party services', items: [ { type: 'p', text: 'The embedded map connects to Google when loaded. Google Analytics is requested only when the analytics choice is effective. Cloudflare hosting receives site requests and technical data. The forecast is requested from this site, which contacts Open-Meteo server-side; photographs are served by this site. The Google Analytics control does not control the map or hosting technical logs.' } ] },
+          { h2: 'Third-party services', items: [ { type: 'p', text: 'The embedded map connects to Google when loaded. Google Analytics is requested only when the analytics choice is effective. Cloudflare hosting receives site requests and technical data. This site does not automatically request weather data. If you follow the forecast link, the destination’s privacy policy applies; photographs are served by this site. The Google Analytics control does not control the map or hosting technical logs.' } ] },
           { h2: 'Retention and security', items: [ { type: 'p', text: 'We keep no own advertising profiles or user database. Technical data retained by infrastructure or analytics providers is governed by their periods and controls. We apply reasonable measures to reduce unnecessary collection and data exposure.' } ] },
           { h2: 'Your rights', items: [ { type: 'p', text: 'Under applicable law — including the General Data Protection Regulation (GDPR) where relevant — you may request access, rectification, erasure, restriction or objection to processing and, where applicable, portability. You may also withdraw consent and lodge a complaint with the competent supervisory authority.' } ] },
           { h2: 'Minors', items: [ { type: 'p', text: 'This site is not designed to knowingly collect personal data from minors. If we detect such information obtained improperly, we will seek to delete it.' } ] },
@@ -713,7 +713,7 @@ export const guide: Record<Locale, GuideContent> = {
         updated: 'Last updated: 22 October 2026',
         intro: 'By accessing and using this guide, you accept these terms. If you disagree, you may stop using the site.',
         blocks: [
-          { h2: 'Nature of the project', items: [ { type: 'p', text: 'We are an independent, non-profit, informational tourism and culture guide. We do not represent the Mercado Central de San Pedro, the Provincial Municipality of Cusco, the Regional Government of Cusco, MINCETUR or commercial operators.' } ] },
+          { h2: 'Nature of the project', items: [ { type: 'p', text: 'We are an independent informational tourism and culture guide. We do not represent the Mercado Central de San Pedro, the Provincial Municipality of Cusco, the Regional Government of Cusco, MINCETUR or commercial operators.' } ] },
           { h2: 'Use of content', items: [ { type: 'p', text: 'Editorial content is provided solely for informational and educational purposes. It is not professional, medical, legal, financial advice nor a guarantee of availability of tourism services.' } ] },
           { h2: 'Accuracy and currency', items: [ { type: 'p', text: 'We strive to cross-check information with public, reliable sources, but cannot guarantee that hours, routes, prices, access conditions, services or regulations remain unchanged. Before travelling, verify critical information with official sources or the relevant operator.' } ] },
           { h2: 'Commercial neutrality', items: [ { type: 'p', text: 'This guide does not publish paid commercial recommendations nor position specific businesses in its service sections. When we describe food, lodging, parking or other needs, we do so by category and general criteria.' } ] },
