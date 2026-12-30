@@ -19,7 +19,7 @@ const d = guide[locale].legal[legalKey];
       <div>
         <h2>{b.h2}</h2>
         {b.items.map((item) => item.type === 'p'
-          ? <p>{item.text}</p>
+          ? <p>{item.text}{item.link && <Fragment>{' '}<a class="underline" href={item.link.href}>{item.link.label}</a></Fragment>}</p>
           : <ul>{item.items.map((li) => <li>{li}</li>)}</ul>)}
       </div>
     ))}
