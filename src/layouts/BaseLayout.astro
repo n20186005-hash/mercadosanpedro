@@ -11,6 +11,7 @@ interface Props {
   path?: string;
   alternates?: { lang: string; href: string }[];
   image?: string;
+  analytics?: boolean;
   structuredData?: unknown | unknown[];
 }
 const { title, description, locale, routeKey, path: customPath, alternates: customAlternates, image = HERO_IMAGE, structuredData } = Astro.props;
@@ -56,7 +57,7 @@ const altLocale = otherLocale(locale);
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
     {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
-    <script is:inline defer src="/consent.js"></script>
+    {Astro.props.analytics !== false && <script is:inline defer src="/consent.js"></script>}
     <script is:inline defer src="/retire-offline.js"></script>
   </head>
   <body>

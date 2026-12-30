@@ -154,6 +154,11 @@ const mapEmbed = MAPS_EMBED_SRC;
   </section>
 
   <Itineraries locale={locale} />
+  <div class="mx-auto max-w-7xl px-5 pb-12 lg:px-8">
+    <a class="inline-block rounded-2xl bg-[#315d42] px-5 py-4 font-bold text-white underline" href={locale === 'es' ? '/cusco-market-walks/' : '/en/cusco-market-walks/'}>
+      {locale === 'es' ? 'Ver el mapa de cinco rutas por Cusco desde San Pedro' : 'Explore five Cusco routes around San Pedro on the map'} →
+    </a>
+  </div>
 
   <section class="bg-[#b6442f] py-20 text-white">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">

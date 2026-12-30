@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes, faq } from '../data/cuscoRoutes';
+import { pathFor, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const tr = (value: string) => value.split('|')[en ? 1 : 0] ?? value;
+const esPath = '/cusco-market-walks/';
+const enPath = '/en/cusco-market-walks/';
+const alternates = ['es-PE','en','x-default'].map(lang => ({
+  lang, href: new URL(lang === 'en' ? enPath : esPath, Astro.site).href
+}));
+const title = tr('Mapa de Cusco · Cinco rutas por San Pedro y sus alrededores|Cusco map · Five routes around San Pedro Market');
+const description = tr('Elige entre cinco rutas desde el mercado de San Pedro. Compara tiempos, cuestas, paradas con niños y el viaje a Chinchero.|Choose from five Cusco routes around San Pedro Market. Compare walking times, hills, family stops and a return trip to Chinchero.');
+const booking = 'https://www.viator.com/tours/Cusco/Guided-San-Pedro-Market-tour-and-hands-on-Peruvian-Cooking-Class/d937-67834P2?pid=P00339361&mcid=42383&medium=link&campaign=mercadosanpedro-com';
+const tracks = [
+  'M220 121 Q188 147 124 193 L65 250',
+  'M145 159 Q133 186 103 194 T43 247 L79 261',
+  'M84 227 Q142 208 174 158 L221 107 L311 83',
+  'M84 227 L66 236 L79 261',
+  'M52 263 Q10 186 38 112 L62 59 L96 44'
+];
+---
+<BaseLayout locale={locale} title={title} description={description} path={en ? enPath : esPath} alternates={alternates} analytics={false}>
+<main>
+  <nav><a href={pathFor(locale,'home')}>← {tr('Mercado San Pedro|San Pedro Market')}</a>
+  <a href={en ? esPath : enPath} lang={en ? 'es' : 'en'}>{en ? 'Español' : 'English'}</a></nav>
+  <h1 class="display">{title}</h1>
+  <p>{tr('Elige una sola ruta. Con poco tiempo, quédate junto al mercado. Para ver los tejados hay que subir. Chinchero requiere transporte de regreso. Los tiempos son estimaciones con pausas, no horarios de salida.|Pick one route. Stay near the market on a short visit, allow for a climb to see the rooftops or arrange return transport for Chinchero. Times are planning estimates with breaks, not departure schedules.')}</p>
+  <figure>
+    <svg viewBox="0 0 360 304" role="img" aria-labelledby="planTitle planDesc">
+      <title id="planTitle">{title}</title>
+      <desc id="planDesc">{tr('San Pedro al suroeste de la Plaza de Armas, San Blas al este y Chinchero al noroeste, fuera de la ciudad.|San Pedro lies southwest of Plaza de Armas, San Blas to the east and Chinchero northwest outside the city.')}</desc>
+      <rect width="360" height="304" fill="#f6ebcf" rx="18"/>
+      <path d="M4 85L57 14 79 35 107 12 179 77 138 60 89 82Z" fill="#d3dec7"/>
+      <path d="M10 293L251 53M95 288L300 101M54 135L197 282M124 93L281 243M138 204L345 62" stroke="#fffaf0" stroke-width="13"/>
+      <path d="M27 259V234L65 210 103 234V259Z" fill="#e8aa73"/>
+      <path d="M25 235L65 210 105 235M40 255V236M91 255V236" fill="none" stroke="#894733" stroke-width="4"/>
+      {routes.map((r,i) => <path d={tracks[i]} stroke={r.color} fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>)}
+      {[[220,121],[145,159],[311,83],[84,227],[62,59]].map(([x,y],i) =>
+        <g><circle cx={x} cy={y} r="11" fill={routes[i].color}/><text x={x} y={y+5} fill="white" text-anchor="middle">{i+1}</text></g>)}
+      <g fill="#352e25">
+        <text x="78" y="68">Chinchero</text><text x="266" y="62">San Blas</text>
+        <text x="177" y="92">Plaza de Armas</text><text x="35" y="147">San Francisco</text>
+        <text x="138" y="215">Santa Clara</text><text x="28" y="288">San Pedro</text>
+        <path d="M326 30L333 9 340 30 333 26Z"/><text x="327" y="45">N</text>
+      </g>
+    </svg>
+    <figcaption>{tr('Esquema sin escala. Los números identifican rutas. Los puestos se agrupan en San Pedro.|Schematic only. Numbers identify routes. Stalls are grouped at San Pedro.')}</figcaption>
+    <ol>{routes.map((r,i) => <li><a style={{color:r.color}} href={'#r'+(i+1)}>{i+1} · {tr(r.name)} · {r.time}</a></li>)}</ol>
+  </figure>
+  <aside>
+    <h2>{tr('Antes de subir|Before climbing')}</h2>
+    <p>{tr('Cusco está a unos 3340 m. Tómate los primeros días con calma. Si tienes dolor de cabeza y náuseas, deja de subir. Si empeoras, desciende. La falta de aire en reposo, la confusión o la dificultad para caminar exigen atención urgente y descenso con ayuda.|Cusco sits at about 3,340 m. Take it easy for the first few days. Stop ascending if you develop headache and nausea. Descend if symptoms worsen. Breathlessness at rest, confusion or trouble walking call for urgent care and assisted descent.')}</p>
+    <a href="https://www.cdc.gov/yellow-book/hcp/americas-caribbean/peru.html">CDC · {tr('Perú|Peru')}</a> · <a href="https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes">CDC · {tr('altura|altitude')}</a>
+  </aside>
+  {routes.map((r,i) => (
+    <section id={'r'+(i+1)} style={{borderColor:r.color}}>
+      <h2 style={{color:r.color}}>{i+1} · {tr(r.name)}</h2>
+      <strong>{r.time}</strong>
+      <p>{tr(r.intro)}</p>
+      <ol>{r.stops.map(stop => (
+        <li><h3><a href={tr(stop.url)}>{tr(stop.name)}</a> · {stop.time}</h3>
+        <p>{tr(stop.info)}</p></li>
+      ))}</ol>
+      {i === 1 && <aside>
+        <h3>{tr('Del puesto a la cocina · 4 h|From stall to kitchen · 4 hours')}</h3>
+        <p>{tr('Puedes hacer el paseo gratis. Si prefieres aprender a cocinar, reserva cuatro horas aparte según el turno. Encuentro en la puerta 1 de San Pedro, visita guiada al mercado de 1 h y clase de 3 h en un estudio privado. Incluye ingredientes, equipo y algunas bebidas. Sin traslado desde el hotel. El menú y los ingredientes concretos pueden variar. Confirma alergias, idioma y precio antes de reservar.|The walk is free. For hands-on cooking, set aside a separate four-hour slot. Meet at San Pedro Gate 1 for a one-hour market tour and three hours of cooking in a private studio. Ingredients, equipment and some drinks are included. No hotel pickup. Specific dishes and ingredients can vary. Check allergies, language and price before booking.')}</p>
+        <p>{tr('Esta actividad de pago no es una entrada al mercado. Si reservas por este enlace de afiliado, podemos recibir una comisión.|This paid class is separate from market admission. We may earn a commission if you book through this affiliate link.')}</p>
+        <a class="book" rel="sponsored nofollow noopener" href={booking}>{tr('Ver clase y horarios en Viator|See class times on Viator')}</a>
+      </aside>}
+    </section>
+  ))}
+  <section>
+    <h2>{tr('Para llevar|Practical tips')}</h2>
+    <p>{tr('Lávate las manos, elige comida recién cocida y humeante, pela tú la fruta y usa agua segura. Evita hielo y jugos si desconoces el origen del agua. Si tienes alergias, pregunta por utensilios compartidos.|Wash your hands, choose steaming food cooked to order, peel fruit yourself and use safe water. Skip ice and juice if the water source is unclear. Ask about shared utensils if you have allergies.')} <a href="https://wwwnc.cdc.gov/travel/page/food-water-safety">CDC</a></p>
+    <p>{tr('Lleva soles en billetes pequeños y pregunta si aceptan tarjeta. Guarda el teléfono en las aglomeraciones, descarga el mapa y pide permiso antes de fotografiar a alguien. Revisa los requisitos de entrada según tu pasaporte y guarda copias del seguro y del itinerario sin conexión.|Carry small sol notes and ask before relying on cards. Keep your phone secure in crowds, save the map offline and ask before photographing people. Check entry requirements for your passport and keep offline copies of insurance and travel plans.')}</p>
+    <a href="https://cdn.www.gob.pe/uploads/document/file/1236424/343546-codigos-de-acceso-especiales-basicos.pdf#page=1">{tr('Policía 105 · Bomberos 116|Police 105 · Fire brigade 116')}</a>
+  </section>
+  <section>
+    <h2>{tr('Preguntas frecuentes|Frequently asked questions')}</h2>
+    {faq.map(([q,a]) => <details><summary>{tr(q)}</summary><p>{tr(a)}</p></details>)}
+  </section>
+  <footer>
+    <a href="https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6899">MINCETUR · San Pedro</a> · <a href="https://catalogacion.cusco.gob.pe/assets/pdf/ambientes-urbanos/plazas-miradores/INFORME%20PLAZA%20SAN%20FRANCISCO.pdf#page=12">Cusco · San Francisco</a> · <a href="https://cosituc.gob.pe/chinchero/">COSITUC · Chinchero</a>
+    <nav><a href={pathFor(locale,'horario')}>{tr('Cómo llegar|Getting there')}</a>
+      <a href={pathFor(locale,'seguridad')}>{tr('Seguridad|Safety')}</a>
+      <a href={pathFor(locale,'privacidad')}>{tr('Privacidad|Privacy')}</a>
+      <a href={pathFor(locale,'terminos')}>{tr('Términos|Terms')}</a></nav>
+  </footer>
+</main>
+</BaseLayout>
+<style>
+  main{max-width:48rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem) 4rem;line-height:1.65;overflow-wrap:anywhere}
+  nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+  h1,h2,h3,summary,a,svg{font-weight:750}
+  h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:2rem 0 1rem}
+  h2{font-size:1.55rem;line-height:1.2;margin-bottom:.5rem}
+  h3{font-size:1.12rem}
+  p{margin:.6rem 0 1.1rem}
+  a{color:#254f38;text-decoration:underline;text-underline-offset:.18em}
+  figure,aside{background:white;padding:1rem;border-radius:1.2rem;margin:1.5rem 0}
+  svg{width:100%;font-size:14px}
+  figcaption{font-size:.9rem;margin:.5rem 0}
+  figure a{display:block;padding:.55rem 0}
+  section,footer{border-top:4px solid #315d42;padding-top:1.5rem;margin-top:2rem}
+  section ol{list-style:decimal;padding-left:1.35rem}
+  summary{cursor:pointer;padding:.8rem 0}
+  .book{display:flex;align-items:center;justify-content:center;text-align:center;background:#174431;color:white;width:100%;min-height:64px;padding:.7rem;border-radius:.7rem}
+  :focus-visible{outline:3px solid #9d330e;outline-offset:4px}
+  @media(min-width:42rem){figure{display:grid;grid-template-columns:55% 1fr;align-items:center;gap:1rem}figcaption{grid-row:2;grid-column:1/-1}}
+</style>
